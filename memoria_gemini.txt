@@ -1,0 +1,38 @@
+# Diario di Bordo - Ghost Creator
+Data: 26/11/2025
+
+## Avvio Progetto
+Abbiamo iniziato ufficialmente lo sviluppo di **Ghost Creator**, l'hub AI per content creator.
+
+### Attività Svolte:
+1.  **Analisi e Piano**:
+    - Letto il file `ghost_creator_plan.txt`.
+    - Definito lo stack tecnologico: React + Vite + TailwindCSS.
+    - Obiettivo: MVP con Pipeline video e Companion "relazionale".
+
+2.  **Setup Tecnico**:
+    - Inizializzato il repository e installato le dipendenze (incluso `framer-motion` per le animazioni).
+    - Configurato **TailwindCSS** con un design system "Glassmorphism" (colori `primary`, effetti `glass`).
+    - Risolto un conflitto di versione con Tailwind v4 facendo downgrade alla v3 per stabilità.
+
+3.  **Architettura**:
+    - Creata la struttura delle cartelle (`components`, `services`, `context`).
+    - Implementato `AppContext` per lo stato globale e la memoria del Companion.
+    - Configurato il routing con `react-router-dom`.
+    - Realizzato il layout base con Sidebar laterale.
+
+4.  **Sviluppo Feature (Completato)**:
+    - ✅ Implementato il servizio `gemini.js` per interagire con l'API (Refine, Translate, Clips, Thumbnails).
+    - ✅ Creati i componenti per la Pipeline:
+      - `UploadZone`: drag & drop per video/audio
+      - `TranscriptView`: generazione mock STT + refining con Gemini
+      - `ClipSuggestions`: suggerimenti di clip virali con Gemini
+      - `ThumbnailGenerator`: idee per thumbnail con palette colori
+    - ✅ Build verificato e funzionante.
+
+### Prossimi Passi:
+- Sviluppare la chat del Companion con memoria persistente.
+- Implementare la traduzione dei sottotitoli.
+- Aggiungere animazioni e polish UI.
+- Preparare il sistema di monetizzazione (Freemium).
+

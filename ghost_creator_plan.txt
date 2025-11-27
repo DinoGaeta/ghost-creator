@@ -1,0 +1,57 @@
+Project: Ghost Creator – Hub AI per creator video/immagine + Companion IA personale
+
+1) Obiettivo e proposta di valore
+- Un’unica interfaccia per: sottotitoli, traduzioni multilingua, clip highlight, titoli/copy thumbnail, preset social-ready.
+- Companion IA personale per ogni utente con diario relazionale autosalvante (memoria persistente, profilo utente, riassunti periodici).
+- Ridurre “tool hopping”, dare coerenza visiva e velocizzare il time-to-publish.
+
+2) Feature MVP (3-4 settimane)
+- Upload video (file/link) -> estrai audio (STT esterno) -> refine transcript con Gemini (correzione nomi/punteggiatura).
+- Traduzione sottotitoli (SRT/VTT) 2-3 lingue mantenendo timing; burn-in opzionale.
+- Suggerimenti clip: timecode + headline + CTA (3-5 highlight).
+- Thumbnail copy: headline breve + CTA + palette consigliata; 3 template base.
+- Export preset: 16:9 e 9:16, bitrate/loudness normalizzati; stili/ palette salvate.
+- Companion: chat con memoria locale (IndexedDB/localStorage), riassunti automatici ogni N messaggi, profilo utente (tono/obiettivi), note “Ricorda questo”.
+- Stato visibile: TODO / obiettivi / ultimi highlight; pulsante “Aggiorna diario” (riassunto ultima sessione).
+
+3) Architettura (proposta)
+- Frontend: React/Vite.
+- Backend/proxy: endpoint /api/gemini che legge GEMINI_API_KEY lato server, rate-limit e logging minimo. Frontend non deve esporre la chiave in prod.
+- Servizi esterni: STT per transcript iniziale (provider a scelta); Gemini per refining, traduzione, suggerimenti clip, copy thumbnail.
+- Storage locale: IndexedDB/localStorage per diario/cronologia (opzionale cifratura client con passphrase).
+- Struttura memoria: threads (id, title, tags) + messages (role, text, ts) + summary per thread + profilo utente (preferenze/tono/obiettivi).
+
+4) Prompt e pipeline (base)
+- refineTranscript(raw) -> Gemini: correggi nomi/punteggiatura, non parafrasare.
+- translateCaptions(srt, lang) -> Gemini: conserva timecode.
+- suggestClips(transcript) -> Gemini: elenco start/end + headline + CTA.
+- thumbnailCopy(title, context) -> Gemini: headline max 6 parole + CTA + palette hex.
+- Companion: ogni 8-10 messaggi -> riassunto breve; ricordare preferenze utente nel prompt; opzione “Ricorda questo” salva note nel diario.
+
+5) UX/UI (stile)
+- Palette bianco/azzurri, Space Grotesk/Inter, glassmorphism leggero, pulsanti morbidi.
+- Sezioni: Hero (valore), Pannelli pipeline (trascrizione, traduzione, clip, thumb), Companion (chat + stato), Output log.
+- Preset social evidenti (YouTube/Shorts/Reels/TikTok).
+
+6) Marketing go-to-market
+- Target iniziale: creator e micro-agenzie social; anche podcaster/ytber.
+- Offerta: trial con watermark e limiti minuti; Starter (~15-20€/mese, 60-90 min), Pro (~39-59€/mese, 300-500 min, lingue extra, batch), crediti a consumo per extra.
+- Canali: partnership con micro-agenzie, bundle “Podcast -> 3 shorts + thumb”, libreria “ricette” pubbliche, referral program.
+- Metriche: time-to-first-export <10 min; % utenti con ≥2 asset per video; retention 4 settimane; costo/utente attivo vs LTV.
+
+7) Sicurezza e privacy
+- Non committare chiavi; in prod solo proxy con GEMINI_API_KEY server-side.
+- Rate-limit sul proxy; sanitizzare input; opzionale cifratura locale del diario.
+- Se gestisci upload, evita chiavi nel browser; per transcode pesanti usa worker/backend.
+
+8) Roadmap breve
+- Settimana 1-2: pipeline base (refine, translate, clip suggest, thumb copy), upload mock, UI pulita, proxy Gemini, storage locale diario.
+- Settimana 3-4: preset social export, stili salvati, batch clip, pagamento Stripe, schermata companion con riassunti automatici.
+- Post-MVP: diarizzazione speaker, preset visivi avanzati, ricerca web controllata (se ammessa) per idee/ispirazione, automazioni “ricette” condivisibili.
+
+9) Files creati (repo ghost_creator)
+- .env.example (placeholder Gemini), README.md (obiettivi/architettura/TODO), src/api/geminiClient.js, src/prompts.js, src/services/pipeline.js, src/App.jsx/.css, src/main.jsx, src/index.css, vite.config.js, package.json.
+
+Note finali
+- In dev puoi usare VITE_GEMINI_API_KEY nel client; in prod obbligatorio proxy.
+- Companion “relazionale” si basa su riassunti e preferenze salvate, non addestra modelli locali; se servirà retrieval avanzato, aggiungere indicizzazione testi/fonti nel diario.
